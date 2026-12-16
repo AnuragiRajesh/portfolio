@@ -35,12 +35,6 @@ function setLink(kind: string, href: string) {
   element.href = href;
 }
 
-function removeMeta(attribute: 'name' | 'property', key: string) {
-  document.head.querySelectorAll(`meta[${attribute}="${key}"]`).forEach((element) => {
-    element.remove();
-  });
-}
-
 export function updatePageSeo(app: AppDefinition) {
   const title =
     app.id === 'workspace'
@@ -48,6 +42,7 @@ export function updatePageSeo(app: AppDefinition) {
       : `${app.label.charAt(0)}${app.label.slice(1).toLowerCase()} — Rajesh Anuragi`;
   const description = PAGE_DESCRIPTIONS[app.id];
   const canonical = `${window.location.origin}${app.path === '/' ? '/' : app.path}`;
+  const previewImage = `${window.location.origin}/og-preview-v2.png`;
 
   document.title = title;
   setMeta('name', 'description', description);
@@ -56,11 +51,13 @@ export function updatePageSeo(app: AppDefinition) {
   setMeta('property', 'og:description', description);
   setMeta('property', 'og:type', 'website');
   setMeta('property', 'og:url', canonical);
-  removeMeta('property', 'og:image');
-  setMeta('name', 'twitter:card', 'summary');
+  setMeta('property', 'og:image', previewImage);
+  setMeta('property', 'og:image:width', '1200');
+  setMeta('property', 'og:image:height', '630');
+  setMeta('name', 'twitter:card', 'summary_large_image');
   setMeta('name', 'twitter:title', title);
   setMeta('name', 'twitter:description', description);
-  removeMeta('name', 'twitter:image');
+  setMeta('name', 'twitter:image', previewImage);
   setLink('canonical', canonical);
 
   let structuredData = document.head.querySelector<HTMLScriptElement>(
