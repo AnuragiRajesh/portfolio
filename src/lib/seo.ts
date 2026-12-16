@@ -42,7 +42,7 @@ export function updatePageSeo(app: AppDefinition) {
       : `${app.label.charAt(0)}${app.label.slice(1).toLowerCase()} — Rajesh Anuragi`;
   const description = PAGE_DESCRIPTIONS[app.id];
   const canonical = `${window.location.origin}${app.path === '/' ? '/' : app.path}`;
-  const previewImage = `${window.location.origin}/og-preview-v2.png`;
+  const previewImage = `${window.location.origin}/og-preview-v3.png`;
 
   document.title = title;
   setMeta('name', 'description', description);
